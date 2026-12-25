@@ -5,7 +5,7 @@
 
 React components with themes, connected to the hooks of [`@jsisques/react-kit`](https://github.com/JSisques/react-kit). A project changes how they look with CSS variables, and gets their fixes by updating the package.
 
-> **Status:** not published yet. In `0.x`, a minor release can break the API.
+> **Status:** `0.x`. A minor release can break the API, and the [changelog](CHANGELOG.md) says when.
 
 ## Install
 
