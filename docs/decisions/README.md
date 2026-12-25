@@ -1,0 +1,9 @@
+# Architecture Decision Records
+
+Each file records one decision: what was decided, why, and what it costs.
+
+| ADR | Decision | Status |
+|-----|----------|--------|
+| [0001](0001-one-package-of-components-connected-to-react-kit.md) | One package of components, connected to react-kit | Accepted |
+| [0002](0002-tailwind-css-with-css-variables-for-the-themes.md) | Tailwind CSS, with CSS variables for the themes | Accepted |
+| [0003](0003-base-ui-for-the-behavior.md) | Base UI for the behavior | Accepted |

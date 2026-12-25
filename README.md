@@ -1,1 +1,141 @@
 # @jsisques/ui-kit
+
+[![ci](https://github.com/JSisques/ui-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/JSisques/ui-kit/actions/workflows/ci.yml)
+[![license](https://img.shields.io/github/license/JSisques/ui-kit)](LICENSE)
+
+React components with themes, connected to the hooks of [`@jsisques/react-kit`](https://github.com/JSisques/react-kit). A project changes how they look with CSS variables, and gets their fixes by updating the package.
+
+> **Status:** not published yet. In `0.x`, a minor release can break the API.
+
+## Install
+
+The application needs React 19, Tailwind CSS 4.1 or later, and [`@jsisques/react-kit`](https://github.com/JSisques/react-kit#readme) with its peers.
+
+```sh
+pnpm add @jsisques/ui-kit @jsisques/react-kit @jsisques/ddd-kit tailwindcss
+```
+
+```css
+/* The main style sheet of the application */
+@import 'tailwindcss';
+@import '@jsisques/ui-kit/theme.css';
+```
+
+## Theme
+
+Set the variables that change after the import:
+
+```css
+:root {
+  --primary: oklch(0.45 0.12 155);
+  --radius: 1rem;
+}
+
+.dark {
+  --primary: oklch(0.75 0.12 155);
+  --primary-foreground: oklch(0.145 0 0);
+}
+```
+
+- All the variables are in [`src/theme.css`](src/theme.css). They are also Tailwind colors, such as `bg-primary`.
+- A color with a `-foreground` pair is a background, and the pair is its text. Change both if the contrast is lost.
+- A variable set in `:root` also changes the dark theme, unless `.dark` sets it too.
+- The dark theme applies when `<html>` has the class `dark`. Put it there and not on an inner element: dialogs are rendered at the end of `<body>`.
+- `className` changes one component, and wins over its own classes.
+
+## Components
+
+| Component | What it does |
+|---|---|
+| `Button` | Variants `primary`, `secondary`, `outline`, `ghost` and `destructive`; sizes `sm`, `md` and `icon`. The one that sends a form needs `type="submit"` |
+| `buttonVariants` | The classes of a button, for a link: `<a className={buttonVariants({ variant: 'outline' })}>` |
+| `Input` | A text input |
+| `Field` | Joins a control with its label, description and error |
+| `Card`, `CardTitle`, `CardDescription` | A box with a border |
+| `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
+| `Pagination` | Moves a list of `react-kit` to the previous and next page |
+| `SortableHead` | The header of a column that sorts a list of `react-kit` |
+| `cn` | Joins classes. When two set the same property, the last one wins |
+
+The kit has no texts of its own: the application gives them, in its language.
+
+### Forms
+
+```tsx
+import { setServerErrors } from '@jsisques/react-kit/forms';
+import { Button, Field, Input } from '@jsisques/ui-kit';
+
+const form = useForm<NewOrder>();
+const { errors } = form.formState;
+const { mutate } = useMutation({
+  mutationFn: (order: NewOrder) => placeOrder.execute(order),
+  onError: (error) => setServerErrors(form, error) || showToast(error),
+});
+
+<form onSubmit={form.handleSubmit((order) => mutate(order))}>
+  <Field label="Email" description="We send the receipt here" error={errors.email?.message}>
+    <Input type="email" {...form.register('email', { required: 'Write your email' })} />
+  </Field>
+  <Button type="submit">Send</Button>
+</form>;
+```
+
+### Lists
+
+```tsx
+import { useListState } from '@jsisques/react-kit/list-state';
+import { Pagination, SortableHead } from '@jsisques/ui-kit';
+
+const list = useListState(useListUrl(), orderListOptions);
+const { data } = useOrderList(list.criteria); // uses `usePaginatedQuery`
+
+<table>
+  <thead>
+    <tr>
+      <SortableHead field="customer" list={list}>Customer</SortableHead>
+      <SortableHead field="createdAt" list={list}>Date</SortableHead>
+    </tr>
+  </thead>
+  {/* The rows */}
+</table>;
+
+{data && (
+  <Pagination
+    page={data}
+    list={list}
+    labels={{ nav: 'Pages of orders', previous: 'Previous', next: 'Next', status: (page, total) => `Page ${page} of ${total}` }}
+  />
+)}
+```
+
+`SortableHead` sorts ascending, then descending, and then removes the sort. The list has one sort at a time.
+
+### Dialogs
+
+```tsx
+<Dialog>
+  <DialogTrigger render={<Button variant="destructive" />}>Delete</DialogTrigger>
+  <DialogContent closeLabel="Close">
+    <DialogTitle>Delete the order</DialogTitle>
+    <DialogDescription>It cannot be undone</DialogDescription>
+    <DialogClose render={<Button variant="outline" />}>Keep it</DialogClose>
+  </DialogContent>
+</Dialog>
+```
+
+## What belongs here
+
+| The piece | Goes in |
+|---|---|
+| A component that an application needs and another one would repeat | `ui-kit` |
+| Logic without markup | `react-kit` |
+| A component that knows about one product, such as a plant card | The application |
+
+## Documentation
+
+- [Decisions](docs/decisions/README.md): why the kit is built this way
+- [Development and release](docs/operations/development.md)
+
+## License
+
+[MIT](LICENSE)
