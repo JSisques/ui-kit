@@ -13,11 +13,15 @@
   "bugs": "https://github.com/JSisques/ui-kit/issues",
   "keywords": [
     "react",
-    "components",
-    "ui",
+    "typescript",
     "tailwindcss",
-    "theme",
-    "typescript"
+    "ui-components",
+    "component-library",
+    "design-tokens",
+    "theming",
+    "dark-mode",
+    "base-ui",
+    "accessibility"
   ],
   "packageManager": "pnpm@12.30.1",
   "engines": {
