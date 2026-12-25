@@ -1,6 +1,6 @@
 {
   "name": "@jsisques/ui-kit",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Themeable React components for the recurring parts of an application, built on @jsisques/react-kit.",
   "license": "MIT",
   "author": "Javier Plaza Sisqués",
