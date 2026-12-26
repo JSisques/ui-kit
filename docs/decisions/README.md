@@ -8,3 +8,4 @@ Each file records one decision: what was decided, why, and what it costs.
 | [0002](0002-tailwind-css-with-css-variables-for-the-themes.md) | Tailwind CSS, with CSS variables for the themes | Accepted |
 | [0003](0003-base-ui-for-the-behavior.md) | Base UI for the behavior | Accepted |
 | [0004](0004-a-closed-list-of-components-ahead-of-need.md) | A closed list of components ahead of need | Accepted |
+| [0005](0005-a-second-select-with-its-own-list.md) | A second select, with its own list | Accepted |
