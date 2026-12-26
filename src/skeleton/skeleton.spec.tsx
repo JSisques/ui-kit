@@ -19,7 +19,7 @@ describe('Skeleton', () => {
   });
 
   it('should take a color that is seen over the page and over a card', () => {
-    expect(renderSkeleton().classList.contains('bg-foreground/10')).toBe(true);
+    expect(renderSkeleton().classList.contains('bg-foreground/15')).toBe(true);
   });
 
   it('should take its size from className, which wins over its own classes', () => {
