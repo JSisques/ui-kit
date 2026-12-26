@@ -65,6 +65,8 @@ Set the variables that change after the import:
 | `DropdownMenu` and its parts | A menu of actions and links, such as those of a row or of the user. An item can be `destructive` |
 | `Tabs`, `TabsList`, `Tab`, `TabsPanel` | Splits a page in sections. With `value` and `onValueChange`, an application can keep the tab in the URL. Sections with their own page are links, not tabs |
 | `Alert` | A message that stays in the page, with room for an action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too. Give it `role="alert"` or `role="status"` if it appears later, so a screen reader announces it |
+| `Avatar` | The picture of a person, and a fallback while it loads, when it fails or when there is none. Sizes `sm`, `md` and `lg` |
+| `AvatarGroup` | Several avatars, one over the other, with one size. With `max` it shows how many are left out |
 | `Badge` | A short status. Variants `primary`, `secondary`, `outline`, `success`, `warning` and `destructive` |
 | `badgeVariants` | The classes of a badge, for a link |
 | `Spinner` | Says that something is running. `label` is what a screen reader says |
@@ -280,6 +282,20 @@ A `Skeleton` says nothing to a screen reader. Its container does, with a text:
   <span role="status" className="sr-only">Loading the order</span>
   <Skeleton className="h-4 w-32" />
 </div>
+```
+
+### Avatars
+
+The application gives the fallback, such as the initials. `alt` is empty when the name is already next to it:
+
+```tsx
+<Avatar src={user.picture} alt="" fallback="AL" /> Ada Lovelace
+
+<AvatarGroup size="sm" max={3} moreLabel={(count) => `${count} more people`}>
+  {team.map((member) => (
+    <Avatar key={member.id} src={member.picture} alt={member.name} fallback={member.initials} />
+  ))}
+</AvatarGroup>
 ```
 
 ### Dialogs

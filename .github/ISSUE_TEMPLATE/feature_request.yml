@@ -33,6 +33,8 @@ body:
       options:
         - Alert
         - AlertDialog
+        - Avatar
+        - AvatarGroup
         - Badge
         - Button
         - Card
