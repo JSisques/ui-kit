@@ -25,7 +25,14 @@ describe('Alert', () => {
     expect(screen.getByRole('status').textContent).toBe('Saved');
   });
 
-  it.each(['success', 'warning', 'destructive'] as const)('should put the color of %s in its border and its title', (variant) => {
+  it('should put the color of warning only in its border, because it cannot be read as a text', () => {
+    render(<Alert role="status" variant="warning" title="Title" />);
+
+    expect(screen.getByRole('status').classList.contains('border-warning')).toBe(true);
+    expect(screen.getByText('Title').className).not.toContain('text-warning');
+  });
+
+  it.each(['success', 'destructive'] as const)('should put the color of %s in its border and its title', (variant) => {
     render(<Alert role="status" variant={variant} title="Title" description="Text" />);
 
     const { classList } = screen.getByRole('status');

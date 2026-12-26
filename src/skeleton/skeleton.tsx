@@ -7,5 +7,5 @@ import { cn } from '../cn.js';
  */
 export function Skeleton({ className, ...props }: ComponentProps<'div'>) {
   // A tint of the text color is seen over the page and over a card, and `accent` is not over a card.
-  return <div className={cn('animate-pulse rounded-md bg-foreground/10 motion-reduce:animate-none', className)} {...props} aria-hidden="true" />;
+  return <div className={cn('animate-pulse rounded-md bg-foreground/15 motion-reduce:animate-none', className)} {...props} aria-hidden="true" />;
 }
