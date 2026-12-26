@@ -1,5 +1,5 @@
 import type { IListState } from '@jsisques/react-kit/list-state';
-import { type ReactNode, useRef } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 import { Alert } from '../alert/alert.js';
 import { Button } from '../button/button.js';
 import { cn } from '../cn.js';
@@ -49,8 +49,15 @@ export interface IDataTableProps<TItem> {
 
 /** A list of react-kit: its rows, its pages, and what to show while it loads, when it fails and when it is empty. */
 export function DataTable<TItem>({ list, query, rowKey, columns, labels, empty, className }: IDataTableProps<TItem>) {
-  const { data, error, isFetching, isPlaceholderData, refetch } = query;
-  const isLoading = !data && !error;
+  const { error, isFetching, isPlaceholderData, refetch } = query;
+  const isLoading = !query.data && !error;
+
+  // When another page fails, react-query drops the previous one, and its rows and pages would go away.
+  // A first load forgets it, because it can be of another list.
+  const [lastPage, setLastPage] = useState(query.data);
+  if ((query.data || isLoading) && lastPage !== query.data) setLastPage(query.data);
+  const data = query.data ?? (error ? lastPage : undefined);
+  const isOutdated = isPlaceholderData || (data && !query.data);
   const root = useRef<HTMLDivElement>(null);
 
   const retry = () => {
@@ -92,7 +99,7 @@ export function DataTable<TItem>({ list, query, rowKey, columns, labels, empty, 
               )}
             </TableRow>
           </TableHeader>
-          <TableBody className={cn('transition-opacity motion-reduce:transition-none', isPlaceholderData && 'opacity-60')}>
+          <TableBody className={cn('transition-opacity motion-reduce:transition-none', isOutdated && 'opacity-60')}>
             {data?.items.map((item) => (
               <TableRow key={rowKey(item)}>
                 {columns.map(({ id, cell }) => (

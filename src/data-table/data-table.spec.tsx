@@ -1,12 +1,12 @@
 import { FilterFieldRegistry } from '@jsisques/ddd-kit/domain';
-import type { IPageData, ProblemDetailsError } from '@jsisques/ddd-kit/presentation';
+import { type IPageData, type ProblemDetailsError, toPageViewModel } from '@jsisques/ddd-kit/presentation';
 import { type IListOptions, useListState } from '@jsisques/react-kit/list-state';
 import { usePaginatedQuery } from '@jsisques/react-kit/query';
 import { notifyManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { DataTable, Empty } from '../index.js';
+import { DataTable, Empty, type IDataTableProps } from '../index.js';
 
 interface IOrder {
   id: string;
@@ -173,6 +173,51 @@ describe('DataTable', () => {
 
     expect(cells()).toEqual(['LEO', '10 €']);
     expect(says('Updating the orders')).toBe(false);
+  });
+
+  it('should keep the rows, the pages and the focus when another page fails', async () => {
+    const { answer, last, fail, requests } = renderOrders();
+    await answer(pageOf(1, 'Ana', 'Eva'));
+    const next = screen.getByRole('button', { name: 'Next' });
+    next.focus();
+
+    click('Next');
+    await waitFor(() => expect(last().page).toBe(2));
+    await fail();
+
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(cells()).toEqual(['ANA', '10 €', 'EVA', '10 €']);
+    expect(document.activeElement).toBe(next);
+
+    click('Try again');
+    await waitFor(() => expect(requests).toHaveLength(3));
+    await answer(pageOf(2, 'Leo'));
+
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(cells()).toEqual(['LEO', '10 €']);
+  });
+
+  it('should not show the rows of another list when it fails', () => {
+    const query = { data: undefined, error: null, isFetching: false, isPlaceholderData: false, refetch: vi.fn() };
+    const tableWith = (changes: Partial<IDataTableProps<IOrder>['query']>) => (
+      <DataTable
+        list={{ requestedCriteria: { sorts: [] } as never, setSorts: vi.fn(), setPage: vi.fn() }}
+        query={{ ...query, ...changes }}
+        rowKey={(order) => order.id}
+        columns={[{ id: 'customer', header: 'Customer', cell: (order) => order.customer }]}
+        labels={labels}
+        empty="Nothing here"
+      />
+    );
+    const { rerender } = render(tableWith({ data: toPageViewModel(pageOf(1, 'Ana')) }));
+    expect(cells()).toEqual(['Ana']);
+
+    // `usePaginatedQuery` gives no previous page when the scope of the key changes.
+    rerender(tableWith({}));
+    rerender(tableWith({ error: new Error('500') }));
+
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(cells()).toEqual([]);
   });
 
   it('should sort only by a column with a field', async () => {
