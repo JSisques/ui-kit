@@ -14,6 +14,13 @@ export { Checkbox, type ICheckboxProps } from './checkbox/checkbox.js';
 export { cn } from './cn.js';
 export { DataTable, type IDataTableColumn, type IDataTableLabels, type IDataTableProps } from './data-table/data-table.js';
 export {
+  DateRangePicker,
+  type IDateRange,
+  type IDateRangePickerLabels,
+  type IDateRangePickerProps,
+  type IDateRangePickerShortcut,
+} from './date-range-picker/date-range-picker.js';
+export {
   Dialog,
   DialogClose,
   DialogContent,

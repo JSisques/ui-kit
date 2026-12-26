@@ -53,6 +53,7 @@ Set the variables that change after the import:
 | `Input` | A text input |
 | `Select` | Chooses one option of a list, with the native picker of the browser. Its children are the `<option>` |
 | `SelectMenu` | Chooses one option of a list with the look of the kit. It goes in a `Controller` of react-hook-form |
+| `DateRangePicker` | Chooses a range of dates in a calendar, with the shortcuts of the application. It goes in a `Controller` of react-hook-form |
 | `Textarea` | A text input with several lines. `rows` sets its height |
 | `Checkbox` | Chooses yes or no, over the native one of the browser |
 | `Field` | Joins a control with its label, description and error. `orientation="horizontal"` puts the label at the side of a `Checkbox` |
@@ -126,6 +127,41 @@ The system draws the list of a `Select`. For one with the look of the kit, use `
 ```
 
 `Select` is the one by default: it works with `form.register`, and a phone shows its own picker.
+
+### Dates
+
+A `DateRangePicker` gives the first and the last day, both included, as `YYYY-MM-DD`:
+
+```tsx
+import { DateRangePicker, type IDateRange } from '@jsisques/ui-kit';
+
+const [range, setRange] = useState<IDateRange | null>(null);
+
+<Field label="Dates">
+  <DateRangePicker
+    value={range}
+    onChange={setRange}
+    locale="en-GB"
+    placeholder="Choose the dates"
+    min="2020-01-01"
+    max="2026-12-31"
+    shortcuts={[{ label: 'Last year', range: { start: '2025-01-01', end: '2025-12-31' } }]}
+    labels={{
+      calendar: 'Choose the dates',
+      previous: 'Previous month',
+      next: 'Next month',
+      month: 'Month',
+      year: 'Year',
+      start: 'first day',
+      end: 'last day',
+    }}
+  />
+</Field>;
+```
+
+- `locale` sets the names of the days and months, and the first day of the week. With a region, such as `en-GB`, it is the one of that region.
+- The range changes once its two days are chosen. Until then, Escape leaves it as it was.
+- Without `max`, the years go up to ten from now. Without `min`, they start a hundred years ago.
 
 ### Toasts
 
