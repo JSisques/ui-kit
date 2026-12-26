@@ -1,11 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../cn.js';
 
-// The colors of a meaning are only texts over `card` and `background`, where they can be read.
+// `success` and `destructive` can be read as a text over `card` and `background`, and `warning` cannot.
 const variants = {
   neutral: { root: '', title: '' },
   success: { root: 'border-success', title: 'text-success' },
-  warning: { root: 'border-warning', title: 'text-warning' },
+  warning: { root: 'border-warning', title: '' },
   destructive: { root: 'border-destructive', title: 'text-destructive' },
 };
 
