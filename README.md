@@ -161,6 +161,7 @@ const [range, setRange] = useState<IDateRange | null>(null);
 
 - `locale` sets the names of the days and months, and the first day of the week. With a region, such as `en-GB`, it is the one of that region.
 - The range changes once its two days are chosen. Until then, Escape leaves it as it was.
+- `min` and `max` limit the calendar, and not the `shortcuts`.
 - Without `max`, the years go up to ten from now. Without `min`, they start a hundred years ago.
 
 ### Toasts

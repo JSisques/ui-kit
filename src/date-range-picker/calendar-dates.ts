@@ -14,10 +14,10 @@ export function dateFormat(locale: string, options: Intl.DateTimeFormatOptions):
   return new Intl.DateTimeFormat(locale, { ...options, calendar: 'gregory' });
 }
 
-// From the data of CLDR. In the other regions, the week starts on Monday.
+// From the data of CLDR 48. In the other regions the week starts on Monday, but in Maldives on Friday.
 const sundayRegions =
-  'AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN JM JP KE KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PT PY SA SG SV TH TT TW UM US VE VI WS YE ZA ZW'.split(' ');
-const saturdayRegions = 'AE AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY'.split(' ');
+  'AG AS BD BR BS BT BW BZ CA CO DM DO ET GT GU HK HN ID IL IN IS JM JP KE KH KR LA MH MM MO MT MX MZ NI NP PA PE PH PK PR PT PY SA SG SV TH TT TW UM US VE VI WS YE ZA ZW'.split(' ');
+const saturdayRegions = 'AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY'.split(' ');
 
 type TWeekDay = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -35,5 +35,6 @@ export function firstDayOfWeek(tag: string): TWeekDay {
   // Not every browser tells it: Firefox does not.
   const region = locale.maximize().region ?? '';
   if (sundayRegions.includes(region)) return 0;
-  return saturdayRegions.includes(region) ? 6 : 1;
+  if (saturdayRegions.includes(region)) return 6;
+  return region === 'MV' ? 5 : 1;
 }
