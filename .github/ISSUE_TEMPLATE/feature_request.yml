@@ -37,6 +37,7 @@ body:
         - Button
         - Card
         - Checkbox
+        - DataTable
         - Dialog
         - DropdownMenu
         - Empty
