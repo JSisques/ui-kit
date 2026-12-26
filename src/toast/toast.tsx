@@ -18,6 +18,8 @@ export interface IToast {
   title: ReactNode;
   description?: ReactNode | undefined;
   variant?: ToastVariant | undefined;
+  /** A button, such as one that undoes what the toast tells. Pressing it also closes the toast. */
+  action?: { label: ReactNode; onClick: () => void } | undefined;
 }
 
 export interface IToastProviderProps {
@@ -55,6 +57,8 @@ function Toasts({ label, closeLabel, className }: Omit<IToastProviderProps, 'chi
             <div className="flex min-w-0 flex-1 flex-col gap-1 text-sm wrap-break-word">
               <BaseToast.Title className="font-semibold" />
               <BaseToast.Description className="text-muted-foreground" />
+              {/* It renders nothing in a toast without an action. */}
+              <BaseToast.Action className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'mt-2 self-start')} />
             </div>
             {/* Base UI hides it from a screen reader until the pointer or the focus is on the toasts. */}
             <BaseToast.Close aria-hidden={false} aria-label={closeLabel} className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), '-mt-2 -mr-2')}>
@@ -80,13 +84,25 @@ export function ToastProvider({ children, ...props }: IToastProviderProps) {
 
 /** Gives the function that shows a toast. It needs a `ToastProvider` above. */
 export function useToast() {
-  const { add } = BaseToast.useToastManager();
+  const { add, close } = BaseToast.useToastManager();
 
   return useCallback(
-    ({ title, description, variant = 'neutral' }: IToast) => {
-      // A high priority interrupts the screen reader.
-      add({ title, description, type: variant, priority: variant === 'destructive' ? 'high' : 'low' });
+    ({ title, description, variant = 'neutral', action }: IToast) => {
+      const id = add({
+        title,
+        description,
+        type: variant,
+        // A high priority interrupts the screen reader.
+        priority: variant === 'destructive' ? 'high' : 'low',
+        actionProps: action && {
+          children: action.label,
+          onClick: () => {
+            action.onClick();
+            close(id);
+          },
+        },
+      });
     },
-    [add],
+    [add, close],
   );
 }

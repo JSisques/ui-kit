@@ -137,6 +137,38 @@ describe('Toast', () => {
     expect(screen.getAllByRole('button', { name: 'Dismiss' })).toHaveLength(4);
   });
 
+  it.each(['neutral', 'destructive'] as const)('should run the action of a %s toast and close it', async (variant) => {
+    const onClick = vi.fn();
+    await show([{ title: 'Closed', variant, action: { label: 'Undo', onClick } }, { title: 'Other' }]);
+
+    // Until then, Base UI hides a destructive toast, which it announces apart.
+    fireEvent.keyDown(document.body, { key: 'F6' });
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    await waitForRemoval();
+
+    expect(onClick).toHaveBeenCalledExactlyOnceWith();
+    expect(toast('Closed')).toBeNull();
+    expect(toast('Other')).not.toBeNull();
+  });
+
+  it('should not close while its action has the focus', async () => {
+    await show([{ title: 'Closed', action: { label: 'Undo', onClick: () => {} } }]);
+
+    fireEvent.keyDown(document.body, { key: 'F6' });
+    const action = screen.getByRole('button', { name: 'Undo' });
+    act(() => action.focus());
+    await wait(60_000);
+
+    expect(document.activeElement).toBe(action);
+    expect(action.tabIndex).toBe(0);
+  });
+
+  it('should have only the button that closes it without an action', async () => {
+    await show([{ title: 'Saved' }]);
+
+    expect(within(toast('Saved') as HTMLElement).getAllByRole('button')).toHaveLength(1);
+  });
+
   it('should let className win over its own classes', async () => {
     await show([{ title: 'Saved' }], { className: 'bg-card' });
 
