@@ -38,6 +38,7 @@ body:
         - Card
         - Checkbox
         - Dialog
+        - Empty
         - Field
         - Input
         - Pagination
