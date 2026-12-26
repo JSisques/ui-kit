@@ -1,6 +1,6 @@
 # ADR-0004: A closed list of components ahead of need
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [ADR-0006](0006-the-components-are-tried-before-a-release.md)
 - **Date:** 2026-12-26
 
 ## Decision
@@ -14,7 +14,7 @@ The kit adds these components before an application needs them. They come from [
 | 3. Navigation and actions | `DropdownMenu`, `Tabs` |
 | After batch 2 | `DataTable`, built with the ones above |
 
-The list is closed, and batch 1 is tried in an application before batch 2 starts.
+The list is closed, and batch 1 is tried in an application before batch 2 starts. [ADR-0006](0006-the-components-are-tried-before-a-release.md) amends when they are tried.
 
 This amends [ADR-0001](0001-one-package-of-components-connected-to-react-kit.md), which only admitted a component that an application needs and another would repeat. Its rule still holds for everything that is not in the list:
 
