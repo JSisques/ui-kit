@@ -53,7 +53,8 @@ Set the variables that change after the import:
 | `Input` | A text input |
 | `Select` | Chooses one option of a list, with the native picker of the browser. Its children are the `<option>` |
 | `Textarea` | A text input with several lines. `rows` sets its height |
-| `Field` | Joins a control with its label, description and error |
+| `Checkbox` | Chooses yes or no, over the native one of the browser |
+| `Field` | Joins a control with its label, description and error. `orientation="horizontal"` puts the label at the side of a `Checkbox` |
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
 | `AlertDialog` and its parts | A modal window that needs an answer, such as confirming a deletion. A click outside does not close it, and Escape does |
@@ -68,7 +69,7 @@ The kit has no texts of its own: the application gives them, in its language.
 
 ```tsx
 import { setServerErrors } from '@jsisques/react-kit/forms';
-import { Button, Field, Input } from '@jsisques/ui-kit';
+import { Button, Checkbox, Field, Input } from '@jsisques/ui-kit';
 
 const form = useForm<NewOrder>();
 const { errors } = form.formState;
@@ -80,6 +81,9 @@ const { mutate } = useMutation({
 <form onSubmit={form.handleSubmit((order) => mutate(order))}>
   <Field label="Email" description="We send the receipt here" error={errors.email?.message}>
     <Input type="email" {...form.register('email', { required: 'Write your email' })} />
+  </Field>
+  <Field label="Send me the news" orientation="horizontal">
+    <Checkbox {...form.register('news')} />
   </Field>
   <Button type="submit">Send</Button>
 </form>;
