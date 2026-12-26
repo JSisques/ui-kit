@@ -59,6 +59,7 @@ Set the variables that change after the import:
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
 | `AlertDialog` and its parts | A modal window that needs an answer, such as confirming a deletion. A click outside does not close it, and Escape does |
+| `Sheet` and its parts | A panel at the right side, which fills a narrow screen. With `modal={false}` the page behind can still be used |
 | `ToastProvider`, `useToast` | Short messages that close by themselves, with an optional action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too |
 | `DropdownMenu` and its parts | A menu of actions and links, such as those of a row or of the user. An item can be `destructive` |
 | `Tabs`, `TabsList`, `Tab`, `TabsPanel` | Splits a page in sections. With `value` and `onValueChange`, an application can keep the tab in the URL. Sections with their own page are links, not tabs |
@@ -278,6 +279,25 @@ const { mutate, isPending } = useMutation({
     </div>
   </AlertDialogContent>
 </AlertDialog>;
+```
+
+### Sheets
+
+This one shows the order that is open, and the list behind can open another one without closing it:
+
+```tsx
+<Sheet modal={false} open={order !== undefined} onOpenChange={(open) => !open && closeOrder()}>
+  <SheetContent closeLabel="Close" className="sm:max-w-lg">
+    <SheetHeader>
+      <SheetTitle>{order?.customer}</SheetTitle>
+      <SheetDescription>{order?.status}</SheetDescription>
+    </SheetHeader>
+    <SheetBody>{/* It scrolls, and the header and the footer stay in view */}</SheetBody>
+    <SheetFooter>
+      <Button>Send</Button>
+    </SheetFooter>
+  </SheetContent>
+</Sheet>
 ```
 
 ### Menus
