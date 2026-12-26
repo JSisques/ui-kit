@@ -39,6 +39,7 @@ body:
         - Pagination
         - Select
         - SortableHead
+        - Textarea
         - theme
         - new component
         - not sure

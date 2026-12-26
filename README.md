@@ -51,6 +51,7 @@ Set the variables that change after the import:
 | `buttonVariants` | The classes of a button, for a link: `<a className={buttonVariants({ variant: 'outline' })}>` |
 | `Input` | A text input |
 | `Select` | Chooses one option of a list, with the native picker of the browser. Its children are the `<option>` |
+| `Textarea` | A text input with several lines. `rows` sets its height |
 | `Field` | Joins a control with its label, description and error |
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
