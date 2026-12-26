@@ -1,4 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { useState } from 'react';
 import { Controller, useForm, type UseFormReturn } from 'react-hook-form';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Field, Input, SelectMenu } from '../index.js';
@@ -13,10 +14,11 @@ const options = [
   { value: 'archived', label: 'Archived', disabled: true },
 ];
 
-function renderForm(status: string, onSubmit = vi.fn()) {
+function renderForm(status?: string, mode: 'onSubmit' | 'onBlur' = 'onSubmit') {
+  const onSubmit = vi.fn();
   let form!: UseFormReturn<ITask>;
   function TaskForm() {
-    form = useForm<ITask>({ defaultValues: { status } });
+    form = useForm<ITask>({ mode, ...(status !== undefined && { defaultValues: { status } }) });
     return (
       <form onSubmit={form.handleSubmit((task) => onSubmit(task))}>
         <Field label="Status" description="Everyone sees it" error={form.formState.errors.status?.message}>
@@ -115,6 +117,71 @@ describe('SelectMenu', () => {
     expect(describedBy(select)).toContain('Choose a status');
     expect(document.activeElement).toBe(select);
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  it('should follow a form without default values', async () => {
+    const { form, select } = renderForm();
+
+    act(() => form().setValue('status', 'closed'));
+    expect(select.textContent).toBe('Closed');
+
+    act(() => form().reset());
+    expect(select.textContent).toBe('Choose one');
+  });
+
+  it('should not leave the field when the list opens, only when the focus goes to another control', async () => {
+    const { form, select } = renderForm('', 'onBlur');
+
+    await open(select);
+    await waitFor(() => expect(document.activeElement?.getAttribute('role')).toBe('option'));
+    expect(form().getFieldState('status').isTouched).toBe(false);
+    expect(screen.queryByRole('alert')).toBeNull();
+
+    press('Escape');
+    await waitFor(() => expect(document.activeElement).toBe(select));
+    act(() => screen.getByText('Send').focus());
+
+    expect((await screen.findByRole('alert')).textContent).toBe('Choose a status');
+    expect(form().getFieldState('status').isTouched).toBe(true);
+  });
+
+  it('should start with its default value, and send it with a native form', () => {
+    render(
+      <>
+        <form id="task" />
+        <SelectMenu aria-label="Status" name="status" form="task" options={options} defaultValue="closed" />
+      </>,
+    );
+
+    expect(screen.getByRole('combobox').textContent).toBe('Closed');
+    expect(new FormData(document.querySelector('form')!).get('status')).toBe('closed');
+  });
+
+  it('should choose an option with an empty value, such as all of them', () => {
+    render(<SelectMenu aria-label="Status" options={[{ value: '', label: 'All' }, ...options]} value="" placeholder="Choose one" />);
+
+    expect(screen.getByRole('combobox').textContent).toBe('All');
+  });
+
+  it('should take the type of its value from the state of the application', () => {
+    type Status = 'open' | 'closed';
+    function Filter() {
+      const [status, setStatus] = useState<Status>('open');
+      return (
+        <SelectMenu
+          aria-label="Status"
+          value={status}
+          onChange={setStatus}
+          options={[
+            { value: 'open', label: 'Open' },
+            { value: 'closed', label: 'Closed' },
+          ]}
+        />
+      );
+    }
+    render(<Filter />);
+
+    expect(screen.getByRole('combobox').textContent).toBe('Open');
   });
 
   it('should have the states of an input', () => {
