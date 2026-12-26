@@ -56,6 +56,7 @@ Set the variables that change after the import:
 | `Field` | Joins a control with its label, description and error |
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
+| `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | A native table. When it is too wide it scrolls inside its own container, so give it a name with `aria-label` |
 | `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
 | `cn` | Joins classes. When two set the same property, the last one wins |
@@ -87,20 +88,21 @@ const { mutate } = useMutation({
 
 ```tsx
 import { useListState } from '@jsisques/react-kit/list-state';
-import { Pagination, SortableHead } from '@jsisques/ui-kit';
+import { Pagination, SortableHead, Table, TableBody, TableHead, TableHeader, TableRow } from '@jsisques/ui-kit';
 
 const list = useListState(useListUrl(), orderListOptions);
 const { data } = useOrderList(list.criteria); // uses `usePaginatedQuery`
 
-<table>
-  <thead>
-    <tr>
+<Table aria-label="Orders">
+  <TableHeader>
+    <TableRow>
       <SortableHead field="customer" list={list}>Customer</SortableHead>
       <SortableHead field="createdAt" list={list}>Date</SortableHead>
-    </tr>
-  </thead>
-  {/* The rows */}
-</table>;
+      <TableHead>Status</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>{/* The rows */}</TableBody>
+</Table>;
 
 {data && (
   <Pagination
