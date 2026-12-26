@@ -179,6 +179,9 @@ describe('DateRangePicker', () => {
     ['en', 'Sunday'],
     ['en-GB', 'Monday'],
     ['ar-EG', 'السبت'],
+    ['en-AE', 'Monday'],
+    ['en-IS', 'Sunday'],
+    ['en-MV', 'Friday'],
   ])('should know the first day of the week of %s in a browser that does not tell it', async (locale, firstDay) => {
     class LocaleWithoutWeek extends Intl.Locale {
       getWeekInfo = undefined;
