@@ -9,4 +9,5 @@ Each file records one decision: what was decided, why, and what it costs.
 | [0003](0003-base-ui-for-the-behavior.md) | Base UI for the behavior | Accepted |
 | [0004](0004-a-closed-list-of-components-ahead-of-need.md) | A closed list of components ahead of need | Accepted |
 | [0005](0005-a-second-select-with-its-own-list.md) | A second select, with its own list | Accepted |
+| [0006](0006-the-components-are-tried-before-a-release.md) | The components are tried before a release | Accepted |
 | [0007](0007-react-day-picker-for-the-calendar.md) | react-day-picker for the calendar | Accepted |
