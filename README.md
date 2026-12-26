@@ -59,6 +59,7 @@ Set the variables that change after the import:
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
 | `AlertDialog` and its parts | A modal window that needs an answer, such as confirming a deletion. A click outside does not close it, and Escape does |
 | `ToastProvider`, `useToast` | Short messages that close by themselves. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too |
+| `DropdownMenu` and its parts | A menu of actions and links, such as those of a row or of the user. An item can be `destructive` |
 | `Alert` | A message that stays in the page, with room for an action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too. Give it `role="alert"` or `role="status"` if it appears later, so a screen reader announces it |
 | `Badge` | A short status. Variants `primary`, `secondary`, `outline`, `success`, `warning` and `destructive` |
 | `badgeVariants` | The classes of a badge, for a link |
@@ -204,6 +205,27 @@ const { mutate, isPending } = useMutation({
     </div>
   </AlertDialogContent>
 </AlertDialog>;
+```
+
+### Menus
+
+An item that needs a confirmation opens an `AlertDialog`. The dialog goes outside the menu, which is gone once it closes:
+
+```tsx
+const [confirming, setConfirming] = useState(false);
+
+<>
+  <DropdownMenu>
+    <DropdownMenuTrigger render={<Button variant="outline" />}>Actions</DropdownMenuTrigger>
+    <DropdownMenuContent>
+      {/* `Link` is the one of the router of the application */}
+      <DropdownMenuLinkItem render={<Link to="/orders/1" />}>Open</DropdownMenuLinkItem>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem variant="destructive" onClick={() => setConfirming(true)}>Delete…</DropdownMenuItem>
+    </DropdownMenuContent>
+  </DropdownMenu>
+  <AlertDialog open={confirming} onOpenChange={setConfirming}>{/* The confirmation */}</AlertDialog>
+</>;
 ```
 
 ## What belongs here

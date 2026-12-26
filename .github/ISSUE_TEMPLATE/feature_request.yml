@@ -38,6 +38,7 @@ body:
         - Card
         - Checkbox
         - Dialog
+        - DropdownMenu
         - Empty
         - Field
         - Input
