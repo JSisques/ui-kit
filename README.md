@@ -58,6 +58,7 @@ Set the variables that change after the import:
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
 | `AlertDialog` and its parts | A modal window that needs an answer, such as confirming a deletion. A click outside does not close it, and Escape does |
+| `ToastProvider`, `useToast` | Short messages that close by themselves. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too |
 | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | A native table. When it is too wide it scrolls inside its own container, so give it a name with `aria-label` |
 | `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
@@ -69,13 +70,15 @@ The kit has no texts of its own: the application gives them, in its language.
 
 ```tsx
 import { setServerErrors } from '@jsisques/react-kit/forms';
-import { Button, Checkbox, Field, Input } from '@jsisques/ui-kit';
+import { Button, Checkbox, Field, Input, useToast } from '@jsisques/ui-kit';
 
+const showToast = useToast();
 const form = useForm<NewOrder>();
 const { errors } = form.formState;
 const { mutate } = useMutation({
   mutationFn: (order: NewOrder) => placeOrder.execute(order),
-  onError: (error) => setServerErrors(form, error) || showToast(error),
+  onError: (error) =>
+    setServerErrors(form, error) || showToast({ title: 'The order was not sent', description: error.message, variant: 'destructive' }),
 });
 
 <form onSubmit={form.handleSubmit((order) => mutate(order))}>
@@ -88,6 +91,18 @@ const { mutate } = useMutation({
   <Button type="submit">Send</Button>
 </form>;
 ```
+
+### Toasts
+
+`useToast` needs the provider, once, at the root of the application:
+
+```tsx
+<ToastProvider label="Notifications" closeLabel="Close">
+  <App />
+</ToastProvider>
+```
+
+A toast closes after 5 seconds, but not while it has the focus or the pointer over it. The key F6 moves the focus to the toasts.
 
 ### Lists
 

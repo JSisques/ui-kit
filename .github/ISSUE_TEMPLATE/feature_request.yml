@@ -43,6 +43,7 @@ body:
         - SortableHead
         - Table
         - Textarea
+        - Toast
         - theme
         - new component
         - not sure
