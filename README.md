@@ -144,6 +144,12 @@ A toast can have one action. Pressing it also closes the toast:
 showToast({ title: 'Issue closed', action: { label: 'Undo', onClick: () => reopen(issue.id) } });
 ```
 
+The toasts are at the bottom right. `regionClassName` moves them, for example above a bar that a narrow screen has at the bottom. They never go over the top of the screen:
+
+```tsx
+<ToastProvider label="Notifications" closeLabel="Close" regionClassName="bottom-20 sm:bottom-3">
+```
+
 ### Lists
 
 `DataTable` takes the result of `useListState` and of `usePaginatedQuery`:

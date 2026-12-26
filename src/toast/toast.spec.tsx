@@ -176,6 +176,22 @@ describe('Toast', () => {
     expect(toast('Saved')?.classList).not.toContain('bg-popover');
   });
 
+  it('should let regionClassName win over the classes of the region, and leave each toast as it is', async () => {
+    await show([{ title: 'Saved' }], { regionClassName: 'bottom-20 sm:bottom-3' });
+
+    const place = region().parentElement as HTMLElement;
+    expect(place.classList).toContain('bottom-20');
+    expect(place.classList).toContain('sm:bottom-3');
+    expect(place.classList).not.toContain('bottom-3');
+    expect(toast('Saved')?.classList).not.toContain('bottom-20');
+  });
+
+  it('should be at the bottom right without regionClassName', async () => {
+    await show([{ title: 'Saved' }]);
+
+    for (const name of ['fixed', 'right-3', 'bottom-3']) expect(region().parentElement?.classList).toContain(name);
+  });
+
   it('should keep the same showToast while toasts come and go', async () => {
     const seen = new Set<unknown>();
     function Spy() {
