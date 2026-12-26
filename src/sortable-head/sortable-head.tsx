@@ -31,7 +31,7 @@ export function SortableHead({ field, list, className, children, ...props }: ISo
       <button
         type="button"
         onClick={sort}
-        className="inline-flex h-9 items-center gap-1 rounded-md px-2 outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex h-9 items-center gap-1 rounded-md px-2 outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         {children}
         {direction === undefined ? <UnsortedIcon /> : direction === 'asc' ? <AscendingIcon /> : <DescendingIcon />}

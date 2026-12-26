@@ -15,4 +15,5 @@ export { type IInputProps, Input } from './input/input.js';
 export { type IPaginationLabels, type IPaginationProps, Pagination } from './pagination/pagination.js';
 export { type ISelectProps, Select } from './select/select.js';
 export { type ISortableHeadProps, SortableHead } from './sortable-head/sortable-head.js';
+export { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table/table.js';
 export { type ITextareaProps, Textarea } from './textarea/textarea.js';
