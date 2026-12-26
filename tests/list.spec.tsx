@@ -4,7 +4,7 @@ import { type IListOptions, type IListUrl, useListState } from '@jsisques/react-
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { Pagination, SortableHead } from '../src/index.js';
+import { type IPaginationLabels, Pagination, SortableHead } from '../src/index.js';
 
 const options: IListOptions = { fields: new FilterFieldRegistry({ customer: [], createdAt: [] }), defaultPageSize: 20 };
 
@@ -17,8 +17,8 @@ const labels = {
 
 let queryString: string;
 
-/** A list of 45 items with the hooks of react-kit. */
-function Orders({ initial }: { initial: string }) {
+/** A list with the hooks of react-kit. */
+function Orders({ initial, total, page: pageLabel }: { initial: string; total: number; page?: IPaginationLabels['page'] }) {
   const [current, setCurrent] = useState(initial);
   queryString = current;
   const url: IListUrl = { queryString: current, setQueryString: setCurrent };
@@ -38,12 +38,16 @@ function Orders({ initial }: { initial: string }) {
           </tr>
         </thead>
       </table>
-      <Pagination page={toPageViewModel({ items: [], page, pageSize, total: 45 })} list={list} labels={labels} />
+      <Pagination page={toPageViewModel({ items: [], page, pageSize, total })} list={list} labels={{ ...labels, page: pageLabel }} />
     </>
   );
 }
 
-const renderOrders = (initial = '') => render(<Orders initial={initial} />);
+const renderOrders = (initial = '') => render(<Orders initial={initial} total={45} />);
+const renderPages = (page: number, totalPages: number) =>
+  render(<Orders initial={`page=${page}&pageSize=20`} total={totalPages * 20} page={(number) => `Go to page ${number}`} />);
+const pagesOnScreen = () => screen.getAllByRole('listitem', { hidden: true }).map((item) => item.textContent).join(' ');
+const currentPage = () => screen.getByRole('button', { current: 'page' }).textContent;
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const isDisabled = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-disabled') === 'true';
 const sortOf = (name: string) => screen.getByRole('columnheader', { name }).getAttribute('aria-sort');
@@ -70,6 +74,34 @@ describe('Pagination', () => {
 
     click('Previous');
     expect(queryString).toBe('page=2&pageSize=20');
+  });
+
+  it('should show no page numbers without their label', () => {
+    renderOrders();
+    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual(['Customer', 'Date', 'Previous', 'Next']);
+  });
+
+  it('should go to the page of a number', () => {
+    renderPages(1, 20);
+    expect(currentPage()).toBe('1');
+
+    click('Go to page 20');
+
+    expect(queryString).toBe('page=20&pageSize=20');
+    expect(currentPage()).toBe('20');
+    expect(screen.getByRole('status').textContent).toBe('Page 20 of 20');
+  });
+
+  it.each([
+    [4, 7, '1 2 3 4 5 6 7'],
+    [4, 8, '1 2 3 4 5 … 8'],
+    [5, 8, '1 … 4 5 6 7 8'],
+    [5, 20, '1 … 4 5 6 … 20'],
+    [16, 20, '1 … 15 16 17 … 20'],
+    [17, 20, '1 … 16 17 18 19 20'],
+  ])('should collapse the pages far from page %i of %i', (page, totalPages, expected) => {
+    renderPages(page, totalPages);
+    expect(pagesOnScreen()).toBe(expected);
   });
 });
 

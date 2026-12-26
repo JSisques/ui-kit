@@ -53,7 +53,7 @@ Set the variables that change after the import:
 | `Field` | Joins a control with its label, description and error |
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
-| `Pagination` | Moves a list of `react-kit` to the previous and next page |
+| `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
 | `cn` | Joins classes. When two set the same property, the last one wins |
 
@@ -109,6 +109,8 @@ const { data } = useOrderList(list.criteria); // uses `usePaginatedQuery`
 ```
 
 `SortableHead` sorts ascending, then descending, and then removes the sort. The list has one sort at a time.
+
+`Pagination` shows the page numbers when `labels` has the name of their buttons: ``page: (page) => `Go to page ${page}` ``. The status is then only for screen readers.
 
 ### Dialogs
 
