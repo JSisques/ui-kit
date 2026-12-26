@@ -70,6 +70,7 @@ Set the variables that change after the import:
 | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | A native table. When it is too wide it scrolls inside its own container, so give it a name with `aria-label` |
 | `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
+| `DataTable` | A list of `react-kit`: a `Table` with its columns that sort, its pages, and what to show while it loads, when it fails and when it is empty |
 | `cn` | Joins classes. When two set the same property, the last one wins |
 
 The kit has no texts of its own: the application gives them, in its language.
@@ -113,6 +114,40 @@ const { mutate, isPending } = useMutation({
 A toast closes after 5 seconds, but not while it has the focus or the pointer over it. The key F6 moves the focus to the toasts.
 
 ### Lists
+
+`DataTable` takes the result of `useListState` and of `usePaginatedQuery`:
+
+```tsx
+import { useListState } from '@jsisques/react-kit/list-state';
+import { Badge, DataTable, Empty } from '@jsisques/ui-kit';
+
+const list = useListState(useListUrl(), orderListOptions);
+const orders = useOrderList(list.criteria); // uses `usePaginatedQuery`
+
+<DataTable
+  list={list}
+  query={orders}
+  rowKey={(order) => order.id}
+  columns={[
+    { id: 'customer', header: 'Customer', sortField: 'customer', cell: (order) => order.customer },
+    { id: 'status', header: 'Status', cell: (order) => <Badge variant="outline">{order.status}</Badge> },
+  ]}
+  empty={<Empty title="No orders yet" />}
+  labels={{
+    table: 'Orders',
+    loading: 'Loading the orders',
+    updating: 'Updating the orders',
+    error: 'The orders could not be loaded',
+    retry: 'Try again',
+    nav: 'Pages of orders',
+    previous: 'Previous',
+    next: 'Next',
+    status: (page, total) => `Page ${page} of ${total}`,
+  }}
+/>;
+```
+
+It has no selection of rows, no resizing of columns and no virtual rows. A list that needs something else uses its parts:
 
 ```tsx
 import { useListState } from '@jsisques/react-kit/list-state';
