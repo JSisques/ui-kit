@@ -1,4 +1,4 @@
-# ADR-0007: Avatar ahead of need
+# ADR-0008: Avatar ahead of need
 
 - **Status:** Accepted
 - **Date:** 2026-12-26
