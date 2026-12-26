@@ -21,6 +21,17 @@ export {
   DialogTrigger,
   type IDialogContentProps,
 } from './dialog/dialog.js';
+export {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuLinkItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  type IDropdownMenuItemProps,
+} from './dropdown-menu/dropdown-menu.js';
 export { Empty, type IEmptyProps } from './empty/empty.js';
 export { Field, type IFieldProps } from './field/field.js';
 export { type IInputProps, Input } from './input/input.js';
