@@ -34,6 +34,7 @@ body:
         - AlertDialog
         - Button
         - Card
+        - Checkbox
         - Dialog
         - Field
         - Input

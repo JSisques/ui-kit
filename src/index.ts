@@ -8,6 +8,7 @@ export {
 } from './alert-dialog/alert-dialog.js';
 export { Button, buttonVariants, type IButtonProps } from './button/button.js';
 export { Card, CardDescription, CardTitle } from './card/card.js';
+export { Checkbox, type ICheckboxProps } from './checkbox/checkbox.js';
 export { cn } from './cn.js';
 export {
   Dialog,
