@@ -39,6 +39,19 @@ export { type IInputProps, Input } from './input/input.js';
 export { type IPaginationLabels, type IPaginationProps, Pagination } from './pagination/pagination.js';
 export { type ISelectMenuOption, type ISelectMenuProps, SelectMenu } from './select-menu/select-menu.js';
 export { type ISelectProps, Select } from './select/select.js';
+export {
+  type ISheetContentProps,
+  type ISheetProps,
+  Sheet,
+  SheetBody,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from './sheet/sheet.js';
 export { Skeleton } from './skeleton/skeleton.js';
 export { type ISortableHeadProps, SortableHead } from './sortable-head/sortable-head.js';
 export { type ISpinnerProps, Spinner } from './spinner/spinner.js';

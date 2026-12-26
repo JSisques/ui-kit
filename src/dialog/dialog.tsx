@@ -13,6 +13,10 @@ export const DialogTrigger = BaseDialog.Trigger;
 /** Closes the dialog. Give it a look with `render={<Button />}`. */
 export const DialogClose = BaseDialog.Close;
 
+/** The look of the backdrop, which `Sheet` shares. It is not public. */
+export const backdropClasses =
+  'fixed inset-0 z-50 bg-black/50 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none';
+
 interface IDialogWindowProps extends Omit<ComponentProps<typeof BaseDialog.Popup>, 'className'> {
   className?: string | undefined;
 }
@@ -21,7 +25,7 @@ interface IDialogWindowProps extends Omit<ComponentProps<typeof BaseDialog.Popup
 export function DialogWindow({ className, ...props }: IDialogWindowProps) {
   return (
     <BaseDialog.Portal>
-      <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/50 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
+      <BaseDialog.Backdrop className={backdropClasses} />
       <BaseDialog.Popup
         className={cn(
           'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-xl border bg-popover p-6 text-popover-foreground shadow-lg transition-opacity outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none',

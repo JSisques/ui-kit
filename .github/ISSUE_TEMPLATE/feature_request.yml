@@ -46,6 +46,7 @@ body:
         - Pagination
         - Select
         - SelectMenu
+        - Sheet
         - Skeleton
         - SortableHead
         - Spinner
