@@ -33,6 +33,7 @@ body:
       options:
         - Alert
         - AlertDialog
+        - Badge
         - Button
         - Card
         - Checkbox
