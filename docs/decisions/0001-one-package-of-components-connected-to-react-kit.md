@@ -1,6 +1,6 @@
 # ADR-0001: One package of components, connected to react-kit
 
-- **Status:** Accepted
+- **Status:** Accepted, amended by [ADR-0004](0004-a-closed-list-of-components-ahead-of-need.md)
 - **Date:** 2026-12-25
 
 ## Decision
@@ -9,7 +9,7 @@
 |---|---|
 | Purpose | The components with styles that several applications repeat |
 | Relation to react-kit | `ui-kit` depends on [`@jsisques/react-kit`](https://github.com/JSisques/react-kit), never the other way round. Today it only imports its types |
-| New components | Only when an application needs one, and another would repeat it |
+| New components | Only when an application needs one, and another would repeat it. [ADR-0004](0004-a-closed-list-of-components-ahead-of-need.md) amends this with a closed list of exceptions |
 | Texts | None. The application gives them as props |
 | Not in the kit | Components of one product, and logic without markup |
 
