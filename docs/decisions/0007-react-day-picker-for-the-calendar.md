@@ -1,4 +1,4 @@
-# ADR-0006: react-day-picker for the calendar
+# ADR-0007: react-day-picker for the calendar
 
 - **Status:** Accepted
 - **Date:** 2026-12-26
