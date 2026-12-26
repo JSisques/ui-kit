@@ -9,13 +9,13 @@ export const badgeVariants = cva(
   'inline-flex h-5 w-fit items-center rounded-md border px-2 align-top text-xs font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
   {
     variants: {
-      // Only a link answers to the pointer. `success` and `warning` do not fade, or their text could not be read.
+      // Only a link answers to the pointer. `success` does not fade, or its text could not be read.
       variant: {
         primary: 'border-transparent bg-primary text-primary-foreground [a]:hover:bg-primary/90',
         secondary: 'border-transparent bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80',
         outline: 'border-input bg-background [a]:hover:bg-accent [a]:hover:text-accent-foreground',
         success: 'border-transparent bg-success text-success-foreground [a]:hover:underline',
-        warning: 'border-transparent bg-warning text-warning-foreground [a]:hover:underline',
+        warning: 'border-transparent bg-warning text-warning-foreground [a]:hover:bg-warning/90',
         destructive: 'border-transparent bg-destructive text-destructive-foreground [a]:hover:bg-destructive/90',
       },
     },
