@@ -13,4 +13,5 @@ export {
 export { Field, type IFieldProps } from './field/field.js';
 export { type IInputProps, Input } from './input/input.js';
 export { type IPaginationLabels, type IPaginationProps, Pagination } from './pagination/pagination.js';
+export { type ISelectProps, Select } from './select/select.js';
 export { type ISortableHeadProps, SortableHead } from './sortable-head/sortable-head.js';

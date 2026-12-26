@@ -37,6 +37,7 @@ body:
         - Field
         - Input
         - Pagination
+        - Select
         - SortableHead
         - theme
         - new component
