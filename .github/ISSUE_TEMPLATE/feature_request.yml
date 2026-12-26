@@ -38,6 +38,7 @@ body:
         - Card
         - Checkbox
         - DataTable
+        - DateRangePicker
         - Dialog
         - DropdownMenu
         - Empty
