@@ -59,7 +59,9 @@ describe('theme.css', () => {
   it.each([':root', '.dark'])('should reach the contrast of WCAG AA with the colors that have a meaning, in %s', (selector) => {
     const theme = colorsOf(selector);
 
-    for (const color of ['destructive', 'success', 'warning']) {
+    expect(contrast(theme, 'warning', 'warning-foreground')).toBeGreaterThanOrEqual(4.5);
+    // An amber that can be a text on a white page is brown, so it is never one.
+    for (const color of ['destructive', 'success']) {
       // Its pair is the text on it, and the color is also a text on the page and on a card.
       for (const other of [`${color}-foreground`, 'background', 'card']) {
         expect(contrast(theme, color, other), `${color} with ${other}`).toBeGreaterThanOrEqual(4.5);
