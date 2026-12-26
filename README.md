@@ -48,7 +48,7 @@ Set the variables that change after the import:
 
 | Component | What it does |
 |---|---|
-| `Button` | Variants `primary`, `secondary`, `outline`, `ghost` and `destructive`; sizes `sm`, `md` and `icon`. The one that sends a form needs `type="submit"` |
+| `Button` | Variants `primary`, `secondary`, `outline`, `ghost` and `destructive`; sizes `sm`, `md` and `icon`. The one that sends a form needs `type="submit"`. With `loading` it shows a spinner and cannot be pressed |
 | `buttonVariants` | The classes of a button, for a link: `<a className={buttonVariants({ variant: 'outline' })}>` |
 | `Input` | A text input |
 | `Select` | Chooses one option of a list, with the native picker of the browser. Its children are the `<option>` |
@@ -62,6 +62,7 @@ Set the variables that change after the import:
 | `Alert` | A message that stays in the page, with room for an action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too. Give it `role="alert"` or `role="status"` if it appears later, so a screen reader announces it |
 | `Badge` | A short status. Variants `primary`, `secondary`, `outline`, `success`, `warning` and `destructive` |
 | `badgeVariants` | The classes of a badge, for a link |
+| `Spinner` | Says that something is running. `label` is what a screen reader says |
 | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | A native table. When it is too wide it scrolls inside its own container, so give it a name with `aria-label` |
 | `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
@@ -78,7 +79,7 @@ import { Button, Checkbox, Field, Input, useToast } from '@jsisques/ui-kit';
 const showToast = useToast();
 const form = useForm<NewOrder>();
 const { errors } = form.formState;
-const { mutate } = useMutation({
+const { mutate, isPending } = useMutation({
   mutationFn: (order: NewOrder) => placeOrder.execute(order),
   onError: (error) =>
     setServerErrors(form, error) || showToast({ title: 'The order was not sent', description: error.message, variant: 'destructive' }),
@@ -91,7 +92,7 @@ const { mutate } = useMutation({
   <Field label="Send me the news" orientation="horizontal">
     <Checkbox {...form.register('news')} />
   </Field>
-  <Button type="submit">Send</Button>
+  <Button type="submit" loading={isPending}>Send</Button>
 </form>;
 ```
 
@@ -169,7 +170,7 @@ const { mutate, isPending } = useMutation({
     <AlertDialogDescription>It cannot be undone</AlertDialogDescription>
     <div className="flex justify-end gap-2">
       <AlertDialogClose render={<Button variant="outline" />}>Keep it</AlertDialogClose>
-      <Button variant="destructive" focusableWhenDisabled disabled={isPending} onClick={() => mutate()}>Delete</Button>
+      <Button variant="destructive" loading={isPending} onClick={() => mutate()}>Delete</Button>
     </div>
   </AlertDialogContent>
 </AlertDialog>;
