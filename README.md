@@ -39,6 +39,7 @@ Set the variables that change after the import:
 
 - All the variables are in [`src/theme.css`](src/theme.css). They are also Tailwind colors, such as `bg-primary`.
 - A color with a `-foreground` pair is a background, and the pair is its text. Change both if the contrast is lost.
+- `destructive` and `success` can also be the color of a text on `background` and `card`. `warning` cannot: on a light page it has too little contrast.
 - A variable set in `:root` also changes the dark theme, unless `.dark` sets it too.
 - The dark theme applies when `<html>` has the class `dark`. Put it there and not on an inner element: dialogs are rendered at the end of `<body>`.
 - `className` changes one component, and wins over its own classes.
