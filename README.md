@@ -64,6 +64,7 @@ Set the variables that change after the import:
 | `badgeVariants` | The classes of a badge, for a link |
 | `Spinner` | Says that something is running. `label` is what a screen reader says |
 | `Skeleton` | The place of what is loading, with the size of its `className`. A screen reader ignores it, so its container has to tell that it is loading |
+| `Empty` | What a list shows without results, in a page, in a `Card` or in a cell of a table: a title, and optionally a description, an icon and an action |
 | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | A native table. When it is too wide it scrolls inside its own container, so give it a name with `aria-label` |
 | `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
@@ -141,6 +142,23 @@ const { data } = useOrderList(list.criteria); // uses `usePaginatedQuery`
 `SortableHead` sorts ascending, then descending, and then removes the sort. The list has one sort at a time.
 
 `Pagination` shows the page numbers when `labels` has the name of their buttons: ``page: (page) => `Go to page ${page}` ``. The status is then only for screen readers.
+
+### Lists without results
+
+There is nothing yet, or the filters find nothing. Each case has its own next step:
+
+```tsx
+{list.criteria.filters.length === 0 ? (
+  <Empty title="No orders yet" description="They will appear here" action={<Button>New order</Button>} />
+) : (
+  <Empty
+    title="No order matches the filters"
+    action={<Button variant="outline" onClick={() => list.setFilters([])}>Remove the filters</Button>}
+  />
+)}
+```
+
+Inside a table, put it in one cell: `<TableCell colSpan={3}>`.
 
 ### Loading
 
