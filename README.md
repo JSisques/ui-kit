@@ -60,6 +60,7 @@ Set the variables that change after the import:
 | `AlertDialog` and its parts | A modal window that needs an answer, such as confirming a deletion. A click outside does not close it, and Escape does |
 | `ToastProvider`, `useToast` | Short messages that close by themselves. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too |
 | `DropdownMenu` and its parts | A menu of actions and links, such as those of a row or of the user. An item can be `destructive` |
+| `Tabs`, `TabsList`, `Tab`, `TabsPanel` | Splits a page in sections. With `value` and `onValueChange`, an application can keep the tab in the URL. Sections with their own page are links, not tabs |
 | `Alert` | A message that stays in the page, with room for an action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too. Give it `role="alert"` or `role="status"` if it appears later, so a screen reader announces it |
 | `Badge` | A short status. Variants `primary`, `secondary`, `outline`, `success`, `warning` and `destructive` |
 | `badgeVariants` | The classes of a badge, for a link |
