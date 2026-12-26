@@ -41,5 +41,6 @@ export { Skeleton } from './skeleton/skeleton.js';
 export { type ISortableHeadProps, SortableHead } from './sortable-head/sortable-head.js';
 export { type ISpinnerProps, Spinner } from './spinner/spinner.js';
 export { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table/table.js';
+export { type ITabProps, type ITabsListProps, type ITabsPanelProps, type ITabsProps, Tab, Tabs, TabsList, TabsPanel } from './tabs/tabs.js';
 export { type ITextareaProps, Textarea } from './textarea/textarea.js';
 export { type IToast, type IToastProviderProps, ToastProvider, type ToastVariant, useToast } from './toast/toast.js';

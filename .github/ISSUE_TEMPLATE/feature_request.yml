@@ -48,6 +48,7 @@ body:
         - SortableHead
         - Spinner
         - Table
+        - Tabs
         - Textarea
         - Toast
         - theme
