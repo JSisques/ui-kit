@@ -157,10 +157,13 @@ describe('SelectMenu', () => {
     expect(new FormData(document.querySelector('form')!).get('status')).toBe('closed');
   });
 
-  it('should choose an option with an empty value, such as all of them', () => {
-    render(<SelectMenu aria-label="Status" options={[{ value: '', label: 'All' }, ...options]} value="" placeholder="Choose one" />);
+  it('should choose an option with an empty value, such as all of them', async () => {
+    render(<SelectMenu aria-label="Status" options={[{ value: '', label: 'All' }, ...options]} defaultValue="" placeholder="Choose one" />);
+    const select = screen.getByRole('combobox');
+    expect(select.textContent).toBe('All');
 
-    expect(screen.getByRole('combobox').textContent).toBe('All');
+    await open(select);
+    expect(screen.getByRole('option', { name: 'All' }).getAttribute('aria-selected')).toBe('true');
   });
 
   it('should take the type of its value from the state of the application', () => {
@@ -179,6 +182,9 @@ describe('SelectMenu', () => {
         />
       );
     }
+    // @ts-expect-error The options have to be of the type of the value.
+    const wrong = <SelectMenu value={'open' as Status} options={[{ value: 'opne', label: 'Open' }]} />;
+    expect(wrong).toBeTruthy();
     render(<Filter />);
 
     expect(screen.getByRole('combobox').textContent).toBe('Open');

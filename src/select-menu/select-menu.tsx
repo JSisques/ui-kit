@@ -13,8 +13,8 @@ export interface ISelectMenuOption<TValue extends string> {
 
 export interface ISelectMenuProps<TValue extends string>
   extends Omit<ComponentProps<'button'>, 'children' | 'defaultValue' | 'name' | 'onChange' | 'type' | 'value'> {
-  options: readonly ISelectMenuOption<TValue>[];
-  /** Without a value it shows the placeholder, and also with an empty one, unless it is the value of an option. */
+  options: readonly ISelectMenuOption<NoInfer<TValue>>[];
+  /** Shows the placeholder when it is not the value of an option. */
   value?: TValue | '' | null | undefined;
   defaultValue?: NoInfer<TValue> | undefined;
   /** Gets the value and not an event, so it takes the `field` of a `Controller` of react-hook-form. */
@@ -30,7 +30,6 @@ export interface ISelectMenuProps<TValue extends string>
 export function SelectMenu<TValue extends string>(allProps: ISelectMenuProps<TValue>) {
   const { options, value, defaultValue, onChange, onBlur, name, form, disabled, placeholder, className, ...props } = allProps;
   const popup = useRef<HTMLDivElement>(null);
-  const selected = options.find((option) => option.value === value);
 
   const leave = (event: FocusEvent<HTMLButtonElement>) => {
     // The focus goes to the list when it opens, and that is not leaving the control.
@@ -38,23 +37,23 @@ export function SelectMenu<TValue extends string>(allProps: ISelectMenuProps<TVa
   };
 
   return (
-    <BaseSelect.Root<TValue>
-      items={options}
-      // `null` is no option. A form without default values gives `undefined`, which Base UI takes as not controlled.
-      value={'value' in allProps ? (selected ? selected.value : value || null) : undefined}
+    <BaseSelect.Root<TValue | ''>
+      // A form without default values gives `undefined`, which Base UI takes as not controlled.
+      value={'value' in allProps ? (value ?? null) : undefined}
       defaultValue={defaultValue}
-      onValueChange={(next) => next !== null && onChange?.(next)}
+      onValueChange={(next) => next !== null && onChange?.(next as TValue)}
       name={name}
       form={form}
       disabled={disabled}
     >
       <BaseSelect.Trigger
-        className={cn(inputClasses, 'flex items-center justify-between gap-2 text-left data-placeholder:text-muted-foreground', className)}
+        className={cn(inputClasses, 'flex items-center justify-between gap-2 text-left', className)}
         {...props}
         onBlur={leave}
       >
-        {/* Base UI also shows the placeholder for an option with an empty value, such as "All". */}
-        <BaseSelect.Value placeholder={selected?.label ?? placeholder} className="truncate" />
+        <BaseSelect.Value className="truncate">
+          {(current) => options.find((option) => option.value === current)?.label ?? <span className="text-muted-foreground">{placeholder}</span>}
+        </BaseSelect.Value>
         <span className="text-muted-foreground">
           <ChevronDownIcon />
         </span>
