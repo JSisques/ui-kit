@@ -59,7 +59,7 @@ Set the variables that change after the import:
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
 | `AlertDialog` and its parts | A modal window that needs an answer, such as confirming a deletion. A click outside does not close it, and Escape does |
-| `ToastProvider`, `useToast` | Short messages that close by themselves. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too |
+| `ToastProvider`, `useToast` | Short messages that close by themselves, with an optional action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too |
 | `DropdownMenu` and its parts | A menu of actions and links, such as those of a row or of the user. An item can be `destructive` |
 | `Tabs`, `TabsList`, `Tab`, `TabsPanel` | Splits a page in sections. With `value` and `onValueChange`, an application can keep the tab in the URL. Sections with their own page are links, not tabs |
 | `Alert` | A message that stays in the page, with room for an action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too. Give it `role="alert"` or `role="status"` if it appears later, so a screen reader announces it |
@@ -137,6 +137,12 @@ The system draws the list of a `Select`. For one with the look of the kit, use `
 ```
 
 A toast closes after 5 seconds, but not while it has the focus or the pointer over it. The key F6 moves the focus to the toasts.
+
+A toast can have one action. Pressing it also closes the toast:
+
+```tsx
+showToast({ title: 'Issue closed', action: { label: 'Undo', onClick: () => reopen(issue.id) } });
+```
 
 ### Lists
 
