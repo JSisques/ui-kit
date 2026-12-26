@@ -12,7 +12,11 @@ export const DropdownMenuTrigger = BaseMenu.Trigger;
 /** Items that belong together. Name them with a `DropdownMenuLabel`. */
 export const DropdownMenuGroup = BaseMenu.Group;
 
-const itemVariants = cva(
+// `SelectMenu` shares these two. They are not public.
+export const popupClasses =
+  'max-h-(--available-height) min-w-40 overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md transition-opacity outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none';
+
+export const itemVariants = cva(
   'flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50',
   {
     variants: {
@@ -34,10 +38,7 @@ export function DropdownMenuContent({ className, ...props }: TWithClassName<Comp
     <BaseMenu.Portal>
       <BaseMenu.Positioner className="z-50 outline-none" sideOffset={4}>
         <BaseMenu.Popup
-          className={cn(
-            'max-h-(--available-height) min-w-40 overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md transition-opacity outline-none data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none',
-            className,
-          )}
+          className={cn(popupClasses, className)}
           {...props}
         />
       </BaseMenu.Positioner>

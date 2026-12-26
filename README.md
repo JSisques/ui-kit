@@ -52,6 +52,7 @@ Set the variables that change after the import:
 | `buttonVariants` | The classes of a button, for a link: `<a className={buttonVariants({ variant: 'outline' })}>` |
 | `Input` | A text input |
 | `Select` | Chooses one option of a list, with the native picker of the browser. Its children are the `<option>` |
+| `SelectMenu` | Chooses one option of a list with the look of the kit. It goes in a `Controller` of react-hook-form |
 | `Textarea` | A text input with several lines. `rows` sets its height |
 | `Checkbox` | Chooses yes or no, over the native one of the browser |
 | `Field` | Joins a control with its label, description and error. `orientation="horizontal"` puts the label at the side of a `Checkbox` |
@@ -100,6 +101,30 @@ const { mutate, isPending } = useMutation({
   <Button type="submit" loading={isPending}>Send</Button>
 </form>;
 ```
+
+The system draws the list of a `Select`. For one with the look of the kit, use `SelectMenu`, which takes the `field` of a `Controller`:
+
+```tsx
+<Field label="Status" error={errors.status?.message}>
+  <Controller
+    name="status"
+    control={form.control}
+    rules={{ required: 'Choose a status' }}
+    render={({ field }) => (
+      <SelectMenu
+        {...field}
+        placeholder="Choose one"
+        options={[
+          { value: 'open', label: 'Open' },
+          { value: 'closed', label: 'Closed' },
+        ]}
+      />
+    )}
+  />
+</Field>
+```
+
+`Select` is the one by default: it works with `form.register`, and a phone shows its own picker.
 
 ### Toasts
 
