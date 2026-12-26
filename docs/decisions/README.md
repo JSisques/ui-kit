@@ -11,3 +11,4 @@ Each file records one decision: what was decided, why, and what it costs.
 | [0005](0005-a-second-select-with-its-own-list.md) | A second select, with its own list | Accepted |
 | [0006](0006-the-components-are-tried-before-a-release.md) | The components are tried before a release | Accepted |
 | [0007](0007-react-day-picker-for-the-calendar.md) | react-day-picker for the calendar | Accepted |
+| [0008](0008-avatar-ahead-of-need.md) | Avatar ahead of need | Accepted |

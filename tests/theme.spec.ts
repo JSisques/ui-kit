@@ -60,6 +60,8 @@ describe('theme.css', () => {
     const theme = colorsOf(selector);
 
     expect(contrast(theme, 'warning', 'warning-foreground')).toBeGreaterThanOrEqual(4.5);
+    // The initials of an `Avatar`.
+    expect(contrast(theme, 'secondary', 'secondary-foreground')).toBeGreaterThanOrEqual(4.5);
     // An amber that can be a text on a white page is brown, so it is never one.
     for (const color of ['destructive', 'success']) {
       // Its pair is the text on it, and the color is also a text on the page and on a card.
