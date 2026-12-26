@@ -63,6 +63,7 @@ Set the variables that change after the import:
 | `Badge` | A short status. Variants `primary`, `secondary`, `outline`, `success`, `warning` and `destructive` |
 | `badgeVariants` | The classes of a badge, for a link |
 | `Spinner` | Says that something is running. `label` is what a screen reader says |
+| `Skeleton` | The place of what is loading, with the size of its `className`. A screen reader ignores it, so its container has to tell that it is loading |
 | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | A native table. When it is too wide it scrolls inside its own container, so give it a name with `aria-label` |
 | `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
@@ -140,6 +141,17 @@ const { data } = useOrderList(list.criteria); // uses `usePaginatedQuery`
 `SortableHead` sorts ascending, then descending, and then removes the sort. The list has one sort at a time.
 
 `Pagination` shows the page numbers when `labels` has the name of their buttons: ``page: (page) => `Go to page ${page}` ``. The status is then only for screen readers.
+
+### Loading
+
+A `Skeleton` says nothing to a screen reader. Its container does, with a text:
+
+```tsx
+<div>
+  <span role="status" className="sr-only">Loading the order</span>
+  <Skeleton className="h-4 w-32" />
+</div>
+```
 
 ### Dialogs
 
