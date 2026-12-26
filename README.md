@@ -132,6 +132,7 @@ const { data } = useOrderList(list.criteria); // uses `usePaginatedQuery`
 | The piece | Goes in |
 |---|---|
 | A component that an application needs and another one would repeat | `ui-kit` |
+| A component of the [closed list](docs/decisions/0004-a-closed-list-of-components-ahead-of-need.md), before an application needs it | `ui-kit` |
 | Logic without markup | `react-kit` |
 | A component that knows about one product, such as a plant card | The application |
 
