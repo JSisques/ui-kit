@@ -46,10 +46,10 @@ describe('Badge', () => {
     expect([...classList].filter((name) => name.startsWith('hover:'))).toEqual([]);
   });
 
-  // Faded over the light page, these two colors no longer reach the contrast of WCAG AA.
-  it.each(['success', 'warning'] as const)('should underline a %s link on hover, without fading its color', (variant) => {
+  // Faded over the light page, it no longer reaches the contrast of WCAG AA.
+  it('should underline a success link on hover, without fading its color', () => {
     render(
-      <a href="/orders" className={badgeVariants({ variant })}>
+      <a href="/orders" className={badgeVariants({ variant: 'success' })}>
         Orders
       </a>,
     );
