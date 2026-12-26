@@ -6,6 +6,7 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './alert-dialog/alert-dialog.js';
+export { Alert, type IAlertProps } from './alert/alert.js';
 export { Button, buttonVariants, type IButtonProps } from './button/button.js';
 export { Card, CardDescription, CardTitle } from './card/card.js';
 export { Checkbox, type ICheckboxProps } from './checkbox/checkbox.js';
