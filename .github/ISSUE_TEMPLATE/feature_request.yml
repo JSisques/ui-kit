@@ -43,6 +43,7 @@ body:
         - Pagination
         - Select
         - SortableHead
+        - Spinner
         - Table
         - Textarea
         - Toast
