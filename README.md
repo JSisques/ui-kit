@@ -56,6 +56,7 @@ Set the variables that change after the import:
 | `Field` | Joins a control with its label, description and error |
 | `Card`, `CardTitle`, `CardDescription` | A box with a border |
 | `Dialog` and its parts | A modal window, which closes with Escape and gives the focus back |
+| `AlertDialog` and its parts | A modal window that needs an answer, such as confirming a deletion. A click outside does not close it, and Escape does |
 | `Table`, `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell` | A native table. When it is too wide it scrolls inside its own container, so give it a name with `aria-label` |
 | `Pagination` | Moves a list of `react-kit` to the previous and next page, and to a page by its number |
 | `SortableHead` | The header of a column that sorts a list of `react-kit` |
@@ -121,13 +122,35 @@ const { data } = useOrderList(list.criteria); // uses `usePaginatedQuery`
 
 ```tsx
 <Dialog>
-  <DialogTrigger render={<Button variant="destructive" />}>Delete</DialogTrigger>
+  <DialogTrigger render={<Button variant="outline" />}>Edit</DialogTrigger>
   <DialogContent closeLabel="Close">
-    <DialogTitle>Delete the order</DialogTitle>
-    <DialogDescription>It cannot be undone</DialogDescription>
-    <DialogClose render={<Button variant="outline" />}>Keep it</DialogClose>
+    <DialogTitle>Edit the order</DialogTitle>
+    <DialogDescription>The customer gets an email with the changes</DialogDescription>
+    <OrderForm order={order} />
   </DialogContent>
 </Dialog>
+```
+
+To confirm something that cannot be undone, use an `AlertDialog`. This one stays open while the action runs, and closes when it ends:
+
+```tsx
+const [open, setOpen] = useState(false);
+const { mutate, isPending } = useMutation({
+  mutationFn: () => deleteOrder.execute(order.id),
+  onSuccess: () => setOpen(false),
+});
+
+<AlertDialog open={open} onOpenChange={(next) => !isPending && setOpen(next)}>
+  <AlertDialogTrigger render={<Button variant="destructive" />}>Delete</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogTitle>Delete the order</AlertDialogTitle>
+    <AlertDialogDescription>It cannot be undone</AlertDialogDescription>
+    <div className="flex justify-end gap-2">
+      <AlertDialogClose render={<Button variant="outline" />}>Keep it</AlertDialogClose>
+      <Button variant="destructive" focusableWhenDisabled disabled={isPending} onClick={() => mutate()}>Delete</Button>
+    </div>
+  </AlertDialogContent>
+</AlertDialog>;
 ```
 
 ## What belongs here

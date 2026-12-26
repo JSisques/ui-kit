@@ -13,14 +13,12 @@ export const DialogTrigger = BaseDialog.Trigger;
 /** Closes the dialog. Give it a look with `render={<Button />}`. */
 export const DialogClose = BaseDialog.Close;
 
-export interface IDialogContentProps extends Omit<ComponentProps<typeof BaseDialog.Popup>, 'className'> {
+interface IDialogWindowProps extends Omit<ComponentProps<typeof BaseDialog.Popup>, 'className'> {
   className?: string | undefined;
-  /** What a screen reader says for the button with the cross. */
-  closeLabel: string;
 }
 
-/** The window of the dialog. It needs a `DialogTitle` inside. */
-export function DialogContent({ className, closeLabel, children, ...props }: IDialogContentProps) {
+/** The window that `DialogContent` and `AlertDialogContent` share. */
+export function DialogWindow({ className, ...props }: IDialogWindowProps) {
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className="fixed inset-0 z-50 bg-black/50 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
@@ -30,13 +28,25 @@ export function DialogContent({ className, closeLabel, children, ...props }: IDi
           className,
         )}
         {...props}
-      >
-        {children}
-        <BaseDialog.Close aria-label={closeLabel} className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'absolute top-3 right-3')}>
-          <CloseIcon />
-        </BaseDialog.Close>
-      </BaseDialog.Popup>
+      />
     </BaseDialog.Portal>
+  );
+}
+
+export interface IDialogContentProps extends IDialogWindowProps {
+  /** What a screen reader says for the button with the cross. */
+  closeLabel: string;
+}
+
+/** The window of the dialog. It needs a `DialogTitle` inside. */
+export function DialogContent({ closeLabel, children, ...props }: IDialogContentProps) {
+  return (
+    <DialogWindow {...props}>
+      {children}
+      <BaseDialog.Close aria-label={closeLabel} className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }), 'absolute top-3 right-3')}>
+        <CloseIcon />
+      </BaseDialog.Close>
+    </DialogWindow>
   );
 }
 
