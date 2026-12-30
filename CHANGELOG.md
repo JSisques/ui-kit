@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/JSisques/ui-kit/compare/v0.2.0...v0.2.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* accept react-kit 0.3 ([#55](https://github.com/JSisques/ui-kit/issues/55)) ([f0c640d](https://github.com/JSisques/ui-kit/commit/f0c640d71b240e0d2fe6deec7f9326a05287c2e0))
+
 ## [0.2.0](https://github.com/JSisques/ui-kit/compare/v0.1.0...v0.2.0) (2026-12-26)
 
 
