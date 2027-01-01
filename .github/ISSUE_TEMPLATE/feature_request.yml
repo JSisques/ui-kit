@@ -46,6 +46,7 @@ body:
         - Empty
         - Field
         - Input
+        - Navbar
         - Pagination
         - Select
         - SelectMenu
