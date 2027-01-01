@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/JSisques/ui-kit/compare/v0.2.1...v0.3.0) (2027-01-01)
+
+
+### Features
+
+* add Navbar ([#58](https://github.com/JSisques/ui-kit/issues/58)) ([3b64762](https://github.com/JSisques/ui-kit/commit/3b647625090dfd80d888856eae171842f8288113))
+
 ## [0.2.1](https://github.com/JSisques/ui-kit/compare/v0.2.0...v0.2.1) (2026-12-27)
 
 
