@@ -63,6 +63,8 @@ Set the variables that change after the import:
 | `Sheet` and its parts | A panel at the right side, which fills a narrow screen. With `modal={false}` the page behind can still be used |
 | `ToastProvider`, `useToast` | Short messages that close by themselves, with an optional action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too |
 | `DropdownMenu` and its parts | A menu of actions and links, such as those of a row or of the user. An item can be `destructive` |
+| `Navbar` | The header of an application: its name, its links and its actions. Under 768 px, the links and the actions are in a menu |
+| `NavbarLink`, `NavbarAction` | A link of the navbar, and a `Button` of it. Both close the menu |
 | `Tabs`, `TabsList`, `Tab`, `TabsPanel` | Splits a page in sections. With `value` and `onValueChange`, an application can keep the tab in the URL. Sections with their own page are links, not tabs |
 | `Alert` | A message that stays in the page, with room for an action. Variants `neutral`, `success`, `warning` and `destructive`: the text has to say it too. Give it `role="alert"` or `role="status"` if it appears later, so a screen reader announces it |
 | `Avatar` | The picture of a person, and a fallback while it loads, when it fails or when there is none. Sizes `sm`, `md` and `lg` |
@@ -373,6 +375,32 @@ const [confirming, setConfirming] = useState(false);
   <AlertDialog open={confirming} onOpenChange={setConfirming}>{/* The confirmation */}</AlertDialog>
 </>;
 ```
+
+### Navbar
+
+```tsx
+// `Link` and `NavLink` are those of the router of the application
+<Navbar
+  brand={<Link to="/">Atalaya</Link>}
+  links={
+    <>
+      <NavbarLink render={<NavLink to="/" end />}>Board</NavbarLink>
+      <NavbarLink render={<NavLink to="/repositories" />}>Repositories</NavbarLink>
+    </>
+  }
+  actions={
+    <>
+      <ThemeToggle />
+      <NavbarAction variant="outline" onClick={signOut}>Sign out</NavbarAction>
+    </>
+  }
+  labels={{ nav: 'Main', open: 'Open the menu', close: 'Close the menu' }}
+/>
+```
+
+- The link of the current page needs `aria-current`. A `NavLink` of react-router sets it by itself.
+- `links` and `actions` are rendered twice while the menu is open, so do not give them an `id`.
+- It stays at the top when the page scrolls. `className="static"` turns that off.
 
 ## What belongs here
 
